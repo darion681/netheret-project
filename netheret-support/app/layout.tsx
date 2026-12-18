@@ -19,12 +19,21 @@ export const metadata: Metadata = {
   description: "Simple IT Support By Netheret",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
-      <body>{children}</body>
-      <SpeedInsights />
-      <Analytics />
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SpeedInsights />
+        <Analytics /> {/* 2. Added here at the bottom of the body */}
+      </body>
     </html>
   );
 }
