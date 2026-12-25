@@ -1,4 +1,6 @@
 user_id,email,password,role
-1,netheret@test.com,netheret123,admin
+1,helpdesk@netheret.com,helpdesk123,tier1
 2,admin@netheret.com,admin123,admin
-3,engineer@netheret.com,engineer123,engineer
+3,engineer@netheret.com,engineer123,tier2
+4,seniorengineer@netheret.com,seniorengineer123,tier3
+5,customer@email.com,customer123,customer

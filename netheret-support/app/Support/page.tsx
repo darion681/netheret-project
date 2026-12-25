@@ -1,35 +1,20 @@
-'use client';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import SupportClient from './SupportClient';
 
-import { useState, useEffect } from "react";
+type Role = 'tier1' | 'tier2' | 'tier3' | 'admin' | 'customer';
 
-export default function Support() {
-    const [isDarkMode, setIsDarkMode] = useState(false);
-    const [showCookieBanner, setShowCookieBanner] = useState(false);
+export default async function SupportPage() {
+  const cookieStore = await cookies();
+  const role = cookieStore.get('netheret_role')?.value as Role | undefined;
 
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('eh_theme');
-        if (savedTheme === 'dark') {
-            setIsDarkMode(true);
-        }
+  if (!role) {
+    redirect('/login');
+  }
 
-        const consent = localStorage.getItem('eh_cookie_consent');
-        if (!consent) {
-            setShowCookieBanner(true);
-        }
-    }, []);
+  if (role !== 'customer' && role !== 'admin') {
+    redirect('/dashboard');
+  }
 
-    const toggleTheme = () => {
-        const nextTheme = !isDarkMode;
-        setIsDarkMode(nextTheme);
-        localStorage.setItem('eh_theme', nextTheme ? 'dark' : 'light');
-    };
-
-    const handleAcceptCookies = () => {
-        localStorage.setItem('eh_cookie_consent', 'true');
-        setShowCookieBanner(false);
-    };
-
-    const handleDeclineCookies = () => {
-        localStorage.setItem('eh_cookie_consent', 'false');
-        setShowCookieBanner(false);
-    };
+  return <SupportClient role={role} />;
+}
